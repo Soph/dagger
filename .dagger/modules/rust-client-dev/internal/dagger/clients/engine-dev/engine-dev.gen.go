@@ -42,6 +42,18 @@ func (r *EngineDev) WithGraphQLQuery(q *querybuilder.Selection) *EngineDev {
 	}
 }
 
+// What the latest release generates stays up to date after an upgrade to this
+// source's engine and CLI. The release's CLI and engine make a workspace with
+// the dagger.io/sdk modules of seven SDKs at their newest versions, a Dang
+// module greetings, and a module of each SDK with a client of greetings. This
+// source's CLI and engine then run the SDKs' staleness checks on that
+// workspace.
+func (r *EngineDev) AllSDKsUpgrade() *Check { // engine-dev (../../all_sdks_upgrade.go:32:1)
+	q := r.query.Select("allSdksUpgrade")
+
+	return new(Check).WithGraphQLQuery(q)
+}
+
 // The engine's source as cli-dev takes it: what a CLI of this source is built
 // from. A CLI is built from it, rather than from cli-dev's default path, so
 // that a check that builds one holds the source.

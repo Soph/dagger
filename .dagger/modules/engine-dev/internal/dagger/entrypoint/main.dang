@@ -32,6 +32,12 @@ type Entrypoint implements ModuleEntrypoint {
     [
       typeDef.withObject("EngineDev", description: "Builds the engine and the CLI from the workspace's source, and runs them:\nthe engine container, an engine service, and client containers of it", sourceMap: sourceMap("main.go", 148, 6))
         .withFunction(
+          function("AllSdksUpgrade", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
+            .withDescription("What the latest release generates stays up to date after an upgrade to this\nsource's engine and CLI. The release's CLI and engine make a workspace with\nthe dagger.io/sdk modules of seven SDKs at their newest versions, a Dang\nmodule greetings, and a module of each SDK with a client of greetings. This\nsource's CLI and engine then run the SDKs' staleness checks on that\nworkspace.")
+            .withSourceMap(sourceMap("all_sdks_upgrade.go", 32, 1))
+            .withCheck
+        )
+        .withFunction(
           function("CLISource", typeDef.withObject("Directory"))
             .withDescription("The engine's source as cli-dev takes it: what a CLI of this source is built\nfrom. A CLI is built from it, rather than from cli-dev's default path, so\nthat a check that builds one holds the source.")
             .withSourceMap(sourceMap("clidev.go", 31, 1))
